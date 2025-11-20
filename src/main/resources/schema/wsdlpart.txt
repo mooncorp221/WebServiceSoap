@@ -1,0 +1,9 @@
+ @Bean(name = "banque")
+    public DefaultWsdl11Definition banqueWsdl(@Qualifier("schema") XsdSchema banqueSchema) {
+        DefaultWsdl11Definition wsdl11Definition = new DefaultWsdl11Definition();
+        wsdl11Definition.setPortTypeName("BanquePort");
+        wsdl11Definition.setLocationUri("/ws");
+        wsdl11Definition.setTargetNamespace("http://www.esmt.com/banque");
+        wsdl11Definition.setSchema(banqueSchema);
+        return wsdl11Definition;
+    }
